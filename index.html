@@ -32,24 +32,24 @@
         text-align: left;
       }
       .sig-text p {
-        margin: 2px 0;
-        line-height: 1.4;
-        color: #6e6e6e;
+        margin: 3px 0;
+        line-height: 1.6;
+        color: #696058;
       }
       .sig-text .name {
-        font-size: 18px;
+        font-size: 22px;
         font-weight: 700;
-        color: #e43926;
-        margin-bottom: 4px;
+        color: #427690;
+        margin-bottom: 6px;
       }
       .sig-text .title {
         font-size: 14px;
-        font-weight: 500;
+        font-weight: 700;
         margin-bottom: 15px;  /* ↑ now 15px before the location name */
       }
       .sig-text .org {
         font-size: 14px;
-        font-weight: 500;
+        font-weight: 700;
         margin-bottom: 4px;   /* or whatever you prefer below the org name */
       }
       .sig-text .address,
@@ -216,12 +216,12 @@
         const centerName = offices.main.name;
         const addr1 = center === 'main' ? offices.main.address1 : remoteAddr1;
         const addr2 = center === 'main' ? offices.main.address2 : remoteAddr2;
-        const phoneLine1 = `<a href="tel:${phone1}" style="color:#6e6e6e;text-decoration:none;">${formatPhone(phone1)}</a> ${phoneLabel1}<br>`;
+        const phoneLine1 = `<a href="tel:${phone1}" style="color:#696058;text-decoration:none;">${formatPhone(phone1)}</a> ${phoneLabel1}<br>`;
         const phoneLine2 = phone2
-          ? `<a href="tel:${phone2}" style="color:#6e6e6e;text-decoration:none;">${formatPhone(phone2)}</a> ${phoneLabel2}<br>`
+          ? `<a href="tel:${phone2}" style="color:#696058;text-decoration:none;">${formatPhone(phone2)}</a> ${phoneLabel2}<br>`
           : '';
         const phoneLine3 = phone3
-          ? `<a href="tel:${phone3}" style="color:#6e6e6e;text-decoration:none;">${formatPhone(phone3)}</a> ${phoneLabel3}<br>`
+          ? `<a href="tel:${phone3}" style="color:#696058;text-decoration:none;">${formatPhone(phone3)}</a> ${phoneLabel3}<br>`
           : '';
 
         const sigHTML = `
@@ -232,13 +232,13 @@
     <p class="address">${addr1}<br>${addr2}</p>
     <p class="contact">${phoneLine1}${phoneLine2}${phoneLine3}</p>
     <p class="email">
-      <a href="mailto:${email}" style="color:#0066cc;text-decoration:none;">${email}</a><br>
-      <a href="https://casrf.org" style="color:#0066cc;text-decoration:none;">casrf.org</a>
+      <a href="mailto:${email}" style="color:#696058;text-decoration:none;">${email}</a><br>
+      <a href="https://casrf.org" style="color:#696058;text-decoration:none;">casrf.org</a>
     </p>
   </div>
   <div class="sig-logo">
     <img
-      src="https://static.wixstatic.com/media/8b1cb0_9030a4c2a5a74f2793f9a718fa3a3a2a~mv2.png"
+      src="https://raw.githubusercontent.com/casrfdev/casrf-signature-generator/refs/heads/main/CASRF-500x500.png"
       alt="California Scottish Rite Foundation Logo"
     >
   </div>`;
