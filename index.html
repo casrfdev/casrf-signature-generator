@@ -84,28 +84,30 @@
     <label class="form-field" for="phone1">
       Phone Number 1:
       <select id="phoneLabel1">
-        <option>Tel</option>
+        <option selected>Main</option>
+        <option>Direct</option>
         <option>Mobile</option>
         <option>Fax</option>
-        <option>Direct</option>
       </select><br>
       <input id="phone1" type="tel">
     </label>
     <label class="form-field">
       Phone Number 2 (optional):
       <select id="phoneLabel2">
+        <option>Main</option>
+        <option selected>Direct</option>
         <option>Mobile</option>
         <option>Fax</option>
-        <option>Direct</option>
       </select><br>
       <input id="phone2" type="tel">
     </label>
     <label class="form-field">
       Phone Number 3 (optional):
       <select id="phoneLabel3">
-        <option>Mobile</option>
-        <option>Fax</option>
+        <option>Main</option>
         <option>Direct</option>
+        <option selected>Mobile</option>
+        <option>Fax</option>
       </select><br>
       <input id="phone3" type="tel">
     </label>
@@ -146,7 +148,28 @@
       // Horizontal signature layout. Inline styles only, so Outlook and Gmail keep them.
       const SIG_SEP = '<span style="color:#c6bfb6;">&nbsp;&nbsp;|&nbsp;&nbsp;</span>';
       const SIG_LINK = 'color:#696058;text-decoration:none;';
-      const PHONE_ABBR = { Tel: 'T', Mobile: 'M', Fax: 'F', Direct: 'D' };
+      // Labels are spelled out. Main and Mobile would both abbreviate to M.
+      const PHONE_ABBR = {};
+
+      // Foundation main line. Source: CASRF Identity Standards, February 2025, stationery pages.
+      const MAIN_PHONE = '714-547-7325';
+
+      // Choosing Main fills in the Foundation line and locks the number field.
+      function syncMainPhone(i) {
+        const label = document.getElementById(`phoneLabel${i}`);
+        const input = document.getElementById(`phone${i}`);
+        if (label.value === 'Main') {
+          input.value = MAIN_PHONE;
+          input.readOnly = true;
+        } else if (input.readOnly) {
+          input.value = '';
+          input.readOnly = false;
+        }
+      }
+      [1, 2, 3].forEach(i => {
+        document.getElementById(`phoneLabel${i}`).addEventListener('change', () => { syncMainPhone(i); generateSignature(); });
+        syncMainPhone(i);
+      });
 
       function esc(s) {
         return String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
